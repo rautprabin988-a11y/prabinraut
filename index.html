@@ -18,6 +18,52 @@
 .work{background:#eae9e2}.work-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:14px}.work-card{min-height:350px;display:flex;flex-direction:column;padding:24px;border:1px solid rgba(32,39,32,.14);background:#f6f5ef}.work-card.large{background:#dbe4d6}.work-top{display:flex;justify-content:space-between;color:#778071;font-size:9px;font-weight:850;letter-spacing:.15em}.work-arrow{color:var(--green);font-size:20px}.work-body{margin-top:auto;padding:28px 0 22px}.work-category{margin:0 0 12px;color:var(--green);font-size:9px;font-weight:850;letter-spacing:.13em}.work-card h3{margin:0 0 11px;font-size:25px;letter-spacing:-.05em}.work-body>p:last-child{max-width:290px;margin:0;color:#737b70;font-size:12px;line-height:1.8}.work-status{padding-top:16px;border-top:1px solid rgba(32,39,32,.14);color:#7b8377;font-size:8px;font-weight:850;letter-spacing:.14em}
 .credentials{display:grid;grid-template-columns:1fr 1fr;gap:100px;align-items:center}.credentials-copy p{max-width:450px;margin:0;color:#6e766b;font-size:14px;line-height:1.9}.credentials-line{display:block;width:100%;height:1px;margin:25px 0 17px;background:var(--line)}.credentials-copy .small{color:#92988e;font-size:10px}
 .contact{padding:100px 0 70px;background:var(--dark);color:#f5f4ef;text-align:center}.contact .eyebrow{color:var(--lime)}.contact h2{margin:0;font-size:clamp(58px,8vw,92px);line-height:.98;letter-spacing:-.08em}.contact h2 em{color:var(--lime);font:400 italic 1em var(--serif)}.contact-copy{max-width:430px;margin:25px auto 0;color:rgba(245,244,239,.7);font-size:13px;line-height:1.8}.contact-placeholder{display:inline-block;margin-top:32px;padding:14px 19px;border:1px solid rgba(220,232,168,.48);color:var(--lime);font-size:9px;font-weight:850;letter-spacing:.16em}.contact-bottom{display:flex;justify-content:space-between;gap:20px;margin-top:100px;padding-top:22px;border-top:1px solid rgba(245,244,239,.2);color:rgba(245,244,239,.56);font-size:8px;font-weight:800;letter-spacing:.15em}.footer{padding:22px 0;background:#202d24;color:rgba(245,244,239,.65)}.footer-inner{display:flex;align-items:center;justify-content:space-between;gap:18px}.footer-brand{color:#f5f4ef;font-size:21px}.footer p{margin:0;font-size:9px}
+
+/* Live clock, appearance switch and chatbot */
+.header-tools{display:flex;align-items:center;gap:13px;margin-left:auto;margin-right:24px}
+.live-clock{display:flex;flex-direction:column;align-items:flex-end;gap:3px;font-variant-numeric:tabular-nums}
+.live-clock span{font-size:13px;font-weight:800;letter-spacing:.04em;color:var(--green)}
+.live-clock small{font-size:9px;color:var(--muted);font-weight:650;white-space:nowrap}
+.theme-toggle{width:39px;height:39px;border:1px solid var(--line);border-radius:50%;background:transparent;color:var(--ink);font-size:19px;cursor:pointer}
+.theme-toggle:hover{background:var(--paper2)}
+body[data-theme="dark"]{--paper:#171d19;--paper2:#202a23;--ink:#edf0e9;--muted:#aab3a7;--line:rgba(237,240,233,.17);--green:#a6c49a;--dark:#101712;--lime:#dce8a8;color-scheme:dark}
+body[data-theme="dark"] .site-header{background:rgba(23,29,25,.94)}
+body[data-theme="dark"] .links{color:#d2d9cf}
+body[data-theme="dark"] .links a:hover{color:var(--lime)}
+body[data-theme="dark"] .nav-contact,body[data-theme="dark"] .theme-toggle{color:var(--ink)}
+body[data-theme="dark"] .intro,body[data-theme="dark"] .copy p,body[data-theme="dark"] .section-note,body[data-theme="dark"] .focus-card p,body[data-theme="dark"] .education-description,body[data-theme="dark"] .work-body>p:last-child,body[data-theme="dark"] .credentials-copy p{color:#b3bdb1}
+body[data-theme="dark"] .focus-card,body[data-theme="dark"] .education-card,body[data-theme="dark"] .work-card{background:#222c24;color:var(--ink);border-color:var(--line)}
+body[data-theme="dark"] .focus-card.featured,body[data-theme="dark"] .band,body[data-theme="dark"] .contact{background:#0f1711}
+body[data-theme="dark"] .work{background:#1b241e}
+body[data-theme="dark"] .work-card.large{background:#29372c}
+body[data-theme="dark"] .portrait-in{background:radial-gradient(circle at 50% 35%,#526b54,#344b3a 72%,#263a2d)}
+body[data-theme="dark"] .initials{color:#e2ebd9}
+body[data-theme="dark"] .portrait-caption{color:rgba(255,255,255,.72)}
+body[data-theme="dark"] .note{background:#253128;color:#edf0e9;border-color:var(--line)}
+body[data-theme="dark"] .note-index,body[data-theme="dark"] .note-symbol{color:var(--lime)}
+body[data-theme="dark"] .tags span{color:#d3dfcf}
+body[data-theme="dark"] .education-sub{color:var(--lime)}
+body[data-theme="dark"] .education-mark{background:#101712;color:var(--lime)}
+body[data-theme="dark"] .footer{background:#0d130f}
+.chat-launcher{position:fixed;z-index:250;right:25px;bottom:25px;width:60px;height:60px;border:0;border-radius:50%;background:var(--dark);color:white;box-shadow:0 10px 30px rgba(0,0,0,.22);font-size:27px;cursor:pointer}
+.chat-launcher:hover{transform:translateY(-2px)}
+.chat-panel{position:fixed;z-index:251;right:25px;bottom:98px;width:min(365px,calc(100vw - 32px));height:470px;max-height:calc(100vh - 125px);display:none;flex-direction:column;overflow:hidden;border:1px solid var(--line);border-radius:17px;background:var(--paper);color:var(--ink);box-shadow:0 18px 60px rgba(0,0,0,.23)}
+.chat-panel.open{display:flex}
+.chat-head{display:flex;align-items:center;gap:12px;padding:16px;background:var(--dark);color:#fff}
+.chat-robot{display:grid;width:39px;height:39px;place-items:center;border:1px solid rgba(255,255,255,.35);border-radius:50%;font-size:20px}
+.chat-head strong{display:block;font-size:13px}.chat-head small{display:block;margin-top:3px;color:rgba(255,255,255,.7);font-size:10px}
+.chat-close{margin-left:auto;border:0;background:transparent;color:#fff;font-size:22px;cursor:pointer}
+.chat-messages{display:flex;flex:1;flex-direction:column;gap:10px;overflow-y:auto;padding:15px}
+.chat-msg{max-width:88%;padding:10px 12px;border-radius:12px;background:var(--paper2);font-size:12px;line-height:1.6;overflow-wrap:anywhere}
+.chat-msg.user{align-self:flex-end;background:var(--dark);color:#fff}
+.chat-quick{display:flex;flex-wrap:wrap;gap:6px;padding:0 13px 10px}
+.chat-quick button{padding:7px 9px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--ink);font-size:10px;cursor:pointer}
+.chat-form{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
+.chat-form input{min-width:0;flex:1;padding:11px;border:1px solid var(--line);border-radius:9px;background:transparent;color:var(--ink);font:inherit;font-size:12px}
+.chat-form button{padding:0 14px;border:0;border-radius:9px;background:var(--dark);color:#fff;font-weight:750;cursor:pointer}
+.chat-disclaimer{padding:0 13px 10px;color:var(--muted);font-size:9px;line-height:1.4}
+@media(max-width:680px){.header-tools{gap:8px;margin:0 10px 0 auto}.live-clock span{font-size:11px}.live-clock small{font-size:8px}.theme-toggle{width:35px;height:35px}.chat-launcher{right:16px;bottom:16px;width:55px;height:55px}.chat-panel{right:12px;bottom:82px}}
+
 :focus-visible{outline:2px solid #85a86f;outline-offset:4px}
 @media(max-width:900px){.container{width:min(var(--max),calc(100% - 40px))}.section{padding:86px 0}.hero{padding-top:65px}.hero-grid{gap:15px;grid-template-columns:1fr .85fr}h1{font-size:clamp(58px,9vw,82px)}.art{min-height:390px}.orbit.one{width:360px;height:360px}.orbit.two{width:420px;height:420px}.note{padding:10px 12px}.note-top{right:-6px}.note-bottom{bottom:34px;left:-4px}.band-inner{grid-template-columns:.65fr 1.2fr 1fr;gap:22px}.section-grid{gap:45px}.focus-card{padding:22px}.work-card{padding:20px}.credentials{gap:55px}}
 @media(max-width:680px){html{scroll-padding-top:72px}.container{width:calc(100% - 36px)}.nav{height:68px}.menu{width:42px;height:42px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);border-radius:50%;background:transparent;cursor:pointer}.menu span{width:15px;height:1px;background:var(--ink)}.links{position:absolute;top:68px;left:0;right:0;display:none;flex-direction:column;align-items:stretch;gap:0;padding:8px 18px 18px;border-bottom:1px solid var(--line);background:var(--paper)}.links.open{display:flex}.links a{padding:14px 4px;border-bottom:1px solid var(--line)}.links .nav-contact{margin-top:10px;padding:13px 15px;border:1px solid var(--line);text-align:center}.hero{padding-top:58px}.hero-grid{display:flex;flex-direction:column;align-items:stretch;gap:20px}.hero h1{font-size:clamp(62px,15vw,86px)}.kicker{font-size:21px}.intro{font-size:14px}.meta{margin-top:31px;gap:13px;font-size:8px}.art{min-height:360px;margin-top:4px}.portrait{width:min(275px,70%)}.orbit.one{width:330px;height:330px}.orbit.two{width:390px;height:390px}.note-top{top:42px;right:2px}.note-bottom{bottom:25px;left:0}.hero-bottom{margin-top:22px;font-size:7px;gap:10px}.band{padding:58px 0}.band-inner{display:grid;grid-template-columns:1fr;gap:20px}.band h2{font-size:42px}.band-copy{max-width:380px}.section-grid{grid-template-columns:1fr;gap:32px}.heading h2,.topline h2,.credentials h2{font-size:47px}.copy .lead{font-size:19px}.topline{display:block;margin-bottom:30px}.section-note{max-width:430px;margin-top:18px}.focus-grid,.work-grid{grid-template-columns:1fr}.focus-card{min-height:275px}.focus-card p{min-height:0}.work-card{min-height:290px}.education-card{padding:25px 22px}.education-main{gap:15px}.education-main h3{font-size:18px}.education-mark{width:54px;height:54px;flex-basis:54px}.credentials{grid-template-columns:1fr;gap:30px}.contact{padding:75px 0 30px}.contact h2{font-size:clamp(55px,14vw,78px)}.contact-bottom{margin-top:70px;font-size:7px}.footer-inner{flex-wrap:wrap}.footer p{font-size:8px}}
@@ -28,6 +74,10 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><div class="container nav">
 <a class="brand" href="#top" aria-label="Prabin Raut, home">PR<span>.</span></a>
+<div class="header-tools" aria-label="Date, time and appearance">
+  <div class="live-clock"><span id="live-time">--:--:--</span><small id="live-date">Loading date…</small></div>
+  <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme" title="Toggle dark/light theme"><span id="theme-icon" aria-hidden="true">☾</span></button>
+</div>
 <button class="menu" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-nav"><span></span><span></span></button>
 <nav class="links" id="primary-nav" aria-label="Main navigation">
 <a href="#about">About</a><a href="#focus">Focus areas</a><a href="#education">Education</a><a href="#work">Portfolio</a><a class="nav-contact" href="#contact">Get in touch <span aria-hidden="true">↗</span></a>
@@ -57,10 +107,41 @@
 <section class="section"><div class="container credentials"><div><p class="eyebrow">05 / MILESTONES</p><h2>Progress worth<br><span>documenting.</span></h2></div><div class="credentials-copy"><p>Certificates, training, awards, and other verifiable milestones will be organised here, with dates and supporting details wherever possible.</p><span class="credentials-line"></span><p class="small">No credentials or achievements are listed until the details are confirmed.</p></div></div></section>
 <section class="contact" id="contact"><div class="container"><p class="eyebrow">06 / CONTACT</p><h2>Have an idea<br>or a <em>question?</em></h2><p class="contact-copy">This page will soon include the best ways to reach me and follow my work.</p><span class="contact-placeholder">CONTACT DETAILS TO BE ADDED</span><div class="contact-bottom"><span>PRABIN RAUT</span><span>OPEN TO LEARNING &amp; COLLABORATION</span></div></div></section>
 </main>
+
+<div class="chat-panel" id="chat-panel" role="dialog" aria-label="Prabin website assistant" aria-modal="false">
+  <div class="chat-head"><span class="chat-robot" aria-hidden="true">🤖</span><div><strong>Prabin's Assistant</strong><small>Website guide · instant replies</small></div><button class="chat-close" id="chat-close" aria-label="Close chat" type="button">×</button></div>
+  <div class="chat-messages" id="chat-messages" aria-live="polite"><div class="chat-msg">नमस्कार! म Prabin को वेबसाइट सहायक हुँ। उहाँको अध्ययन, रुचि र वेबसाइटबारे सोध्न सक्नुहुन्छ।</div></div>
+  <div class="chat-quick"><button type="button" data-question="Prabin को बारेमा बताऊ">About Prabin</button><button type="button" data-question="उहाँले के पढ्दै हुनुहुन्छ?">Education</button><button type="button" data-question="उहाँका रुचिहरू के हुन्?">Interests</button></div>
+  <form class="chat-form" id="chat-form"><input id="chat-input" type="text" placeholder="Type your message…" aria-label="Your message" autocomplete="off" required><button type="submit">Send</button></form>
+  <div class="chat-disclaimer">यो प्रारम्भिक वेबसाइट सहायक हो; अहिले सीमित पूर्वनिर्धारित जानकारीमा आधारित छ, live AI सेवा होइन।</div>
+</div>
+<button class="chat-launcher" id="chat-launcher" type="button" aria-label="Open chatbot" aria-expanded="false" title="Chat with website assistant">🤖</button>
+
 <footer class="footer"><div class="container footer-inner"><a class="brand footer-brand" href="#top">PR<span>.</span></a><p>Built with curiosity and a learning mindset.</p><p>© <span id="year">2026</span> Prabin Raut</p></div></footer>
 <script>
 const menu=document.querySelector(".menu"),nav=document.querySelector(".links");
 if(menu&&nav){menu.addEventListener("click",()=>{const open=nav.classList.toggle("open");menu.setAttribute("aria-expanded",String(open));menu.setAttribute("aria-label",open?"Close navigation":"Open navigation")});nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{nav.classList.remove("open");menu.setAttribute("aria-expanded","false");menu.setAttribute("aria-label","Open navigation")}))}
+
 const year=document.querySelector("#year");if(year)year.textContent=String(new Date().getFullYear());
+// Nepal live clock and date
+const timeNode=document.querySelector("#live-time"),dateNode=document.querySelector("#live-date");
+function updateNepalClock(){const now=new Date();if(timeNode)timeNode.textContent=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Kathmandu",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false}).format(now);if(dateNode)dateNode.textContent=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Kathmandu",weekday:"short",day:"2-digit",month:"short",year:"numeric"}).format(now)}
+updateNepalClock();setInterval(updateNepalClock,1000);
+// Persistent light/dark theme
+const themeButton=document.querySelector("#theme-toggle"),themeIcon=document.querySelector("#theme-icon");
+function setTheme(theme){document.body.dataset.theme=theme;if(themeIcon)themeIcon.textContent=theme==="dark"?"☀":"☾";if(themeButton){themeButton.setAttribute("aria-label",theme==="dark"?"Switch to light theme":"Switch to dark theme");themeButton.title=theme==="dark"?"Switch to light theme":"Switch to dark theme"}try{localStorage.setItem("prabin-theme",theme)}catch(e){}}
+let savedTheme=null;try{savedTheme=localStorage.getItem("prabin-theme")}catch(e){}setTheme(savedTheme==="dark"?"dark":"light");
+if(themeButton)themeButton.addEventListener("click",()=>setTheme(document.body.dataset.theme==="dark"?"light":"dark"));
+// Lightweight, predefined website assistant (not connected to a live AI model)
+const chatPanel=document.querySelector("#chat-panel"),chatLauncher=document.querySelector("#chat-launcher"),chatClose=document.querySelector("#chat-close"),chatMessages=document.querySelector("#chat-messages"),chatForm=document.querySelector("#chat-form"),chatInput=document.querySelector("#chat-input");
+function toggleChat(open){chatPanel.classList.toggle("open",open);chatLauncher.setAttribute("aria-expanded",String(open));chatLauncher.setAttribute("aria-label",open?"Close chatbot":"Open chatbot");if(open)chatInput.focus()}
+if(chatLauncher)chatLauncher.addEventListener("click",()=>toggleChat(!chatPanel.classList.contains("open")));
+if(chatClose)chatClose.addEventListener("click",()=>toggleChat(false));
+function addChatMessage(message,kind){const el=document.createElement("div");el.className="chat-msg"+(kind==="user"?" user":"");el.textContent=message;chatMessages.appendChild(el);chatMessages.scrollTop=chatMessages.scrollHeight}
+function assistantReply(raw){const q=raw.toLowerCase();if(/about|who|को हुन्|परिचय|प्रबिन|prabin/.test(q))return "Prabin Raut BBS चौथो वर्षका Finance विद्यार्थी हुन्। उहाँ Finance, Business, Research, Technology र निरन्तर सिकाइमा रुचि राख्नुहुन्छ।";if(/education|study|पढ|कलेज|college|शिक्षा/.test(q))return "उहाँ Butwal Multiple Campus मा Bachelor of Business Studies (BBS), Finance, Fourth Year अध्ययन गर्दै हुनुहुन्छ। उहाँले कक्षा ११–१२ पद्मोदय पब्लिक नमुना माध्यमिक विद्यालयमा अध्ययन गर्नुभएको हो।";if(/interest|focus|रुचि|अनुसन्धान|research|finance|business|technology|ai/.test(q))return "उहाँका मुख्य रुचिका क्षेत्र Finance & Business, Research & Learning, तथा Technology & AI हुन्।";if(/contact|email|social|सम्पर्क|facebook|instagram|linkedin/.test(q))return "सम्पर्क र सामाजिक सञ्जालका लिंकहरू वेबसाइटमा थप्ने क्रममा छन्। उपलब्ध भएपछि Contact सेक्सनबाट खोल्न सकिनेछ।";if(/project|portfolio|काम|परियोजना/.test(q))return "Portfolio सेक्सनमा Academic Projects, Research Notes र Digital Projects का विवरणहरू क्रमशः थपिनेछन्।";return "यो वेबसाइट सहायकसँग अहिले सीमित जानकारी मात्र उपलब्ध छ। Prabin को अध्ययन, रुचि वा वेबसाइटका सेक्सनबारे सोधेर हेर्नुहोस्।"; }
+function sendChat(text){const clean=text.trim();if(!clean)return;addChatMessage(clean,"user");addChatMessage(assistantReply(clean),"bot")}
+if(chatForm)chatForm.addEventListener("submit",e=>{e.preventDefault();sendChat(chatInput.value);chatInput.value="";chatInput.focus()});
+document.querySelectorAll(".chat-quick button").forEach(b=>b.addEventListener("click",()=>sendChat(b.dataset.question)));
+
 </script>
 </body></html>
